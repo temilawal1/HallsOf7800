@@ -25,16 +25,15 @@ jobs:
           cache: maven
 
       - name: Run JUnit regression tests
-        run: ./mvnw test
+        run: bash ./mvnw test
 
       - name: Run PIT mutation testing
-        run: ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
+        run: bash ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
 
       - name: Run SpotBugs
-        run: ./mvnw -B compile spotbugs:spotbugs
+        run: bash ./mvnw -B compile spotbugs:spotbugs
 
       - name: Upload SpotBugs SARIF
-        if: always()
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: target/spotbugs.sarif
