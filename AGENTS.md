@@ -1,1 +1,2 @@
 - ai agent is being used to generate tests
+- ai agent is being used to find and fix bugs
