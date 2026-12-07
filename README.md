@@ -43,6 +43,7 @@ The build also declares these plugins:
 A GitHub Actions workflow in `.github/workflows/quality.yml` builds the project and runs the tests on
 every push and pull request.
 
+
 The first run takes a minute or two while dependencies download.
 
 ## Seeds, saves and replays
