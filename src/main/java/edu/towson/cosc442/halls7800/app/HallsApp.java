@@ -17,6 +17,7 @@ import edu.towson.cosc442.halls7800.ui.Screen;
 import edu.towson.cosc442.halls7800.ui.TitleScreen;
 import edu.towson.cosc442.halls7800.ui.audio.AudioPlayer;
 import edu.towson.cosc442.halls7800.ui.audio.Tune;
+import javafx.scene.control.Alert;
 import javafx.scene.input.KeyCode;
 import java.io.UncheckedIOException;
 import java.time.LocalDate;
@@ -67,7 +68,16 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
         stage.setScene(scene);
         stage.setMinWidth(640);
         stage.setMinHeight(480);
-        stage.setOnCloseRequest(e -> saveIfInProgress());
+        stage.setOnCloseRequest(e -> {
+            if (!saveIfInProgress()) {
+                e.consume();
+                Alert alert = new Alert(Alert.AlertType.ERROR,
+                        "The current game could not be saved. The window will stay open so you can try again.");
+                alert.setHeaderText("Could not save game");
+                alert.initOwner(stage);
+                alert.showAndWait();
+            }
+        });
         stage.show();
     }
 
@@ -165,6 +175,8 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
             hasSave = false;
             earned = Set.of();
             lifetime = new LifetimeStats();
+            String storageNotice = "Could not read saved data: " + e.getMessage();
+            notice = notice == null || notice.isBlank() ? storageNotice : notice + " " + storageNotice;
         }
         TitleScreen title = new TitleScreen(this, playerName, difficulty, hasSave, scores, earned, lifetime,
                 highlightRank, notice);
@@ -200,12 +212,23 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
         }
     }
 
-    private void saveIfInProgress() {
-        if (current != null && !current.isTutorial() && current.phase() == GamePhase.PLAYING) {
-            save(current);
-        }
+    private boolean saveIfInProgress() {
+        boolean saved = trySaveInProgress(current, store);
         if (current != null) {
             recordAchievements(current);
+        }
+        return saved;
+    }
+
+    static boolean trySaveInProgress(GameSession session, SaveStore store) {
+        if (session == null || session.isTutorial() || session.phase() != GamePhase.PLAYING) {
+            return true;
+        }
+        try {
+            store.saveRun(RunRecord.of(session));
+            return true;
+        } catch (UncheckedIOException e) {
+            return false;
         }
     }
 
