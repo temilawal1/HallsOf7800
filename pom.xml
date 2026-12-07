@@ -89,10 +89,17 @@
                     </dependency>
                 </dependencies>
             </plugin>
-            <plugin>
+           <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.10.4.1</version>
+                <version>4.9.8.1</version>
+                <configuration>
+                    <effort>Default</effort>
+                    <threshold>Low</threshold>
+                    <sarifOutput>true</sarifOutput>
+                    <sarifOutputDirectory>${project.build.directory}</sarifOutputDirectory>
+                    <sarifOutputFilename>spotbugs.sarif</sarifOutputFilename>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -112,6 +119,8 @@
                     <commandlineArgs>--seed=${seed}</commandlineArgs>
                 </configuration>
             </plugin>
+
+            
         </plugins>
     </build>
 </project>
