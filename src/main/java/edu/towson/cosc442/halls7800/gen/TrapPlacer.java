@@ -13,8 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Hides traps on a generated floor: on plain floor tiles in corridors and ordinary rooms, never in
- * the entrance room or within {@link #SAFE_RADIUS} tiles of the arrival point, and never on
+ * Hides traps on a generated floor: on plain floor tiles in corridors and
+ * ordinary rooms, never in
+ * the entrance room or within {@link #SAFE_RADIUS} tiles of the arrival point,
+ * and never on
  * stairs. Trapdoors never appear on boss floors or the floor above the Sanctum.
  */
 public class TrapPlacer {
@@ -35,23 +37,25 @@ public class TrapPlacer {
      * @return trap types weighted for that depth
      */
     public static WeightedTable<Trap.Type> tableFor(int depth) {
+        boolean bossHere = ResidentPlacer.bossFor(depth) != null;
         boolean bossBelow = ResidentPlacer.bossFor(depth + 1) != null;
+        boolean canHaveTrapdoor = !bossHere && !bossBelow && depth < GameRules.FINAL_DEPTH - 1;
         return new WeightedTable<Trap.Type>()
                 .add(Trap.Type.SPIKE, 30)
                 .add(Trap.Type.POISON_NEEDLE, depth >= 2 ? 20 : 0)
                 .add(Trap.Type.FLAME_VENT, depth >= 4 ? 15 : 0)
                 .add(Trap.Type.ALARM, 10)
                 .add(Trap.Type.TELEPORTER, depth >= 3 ? 10 : 0)
-                .add(Trap.Type.TRAPDOOR, !bossBelow && depth < GameRules.FINAL_DEPTH - 1 ? 8 : 0)
+                .add(Trap.Type.TRAPDOOR, canHaveTrapdoor ? 8 : 0)
                 .add(Trap.Type.SNARE, 10);
     }
 
     /**
      * Places hidden traps.
      *
-     * @param floor a generated floor with rooms
+     * @param floor    a generated floor with rooms
      * @param contents where the traps go
-     * @param rng randomness source (the floor's trap stream)
+     * @param rng      randomness source (the floor's trap stream)
      */
     public void place(Floor floor, FloorContents contents, Rng rng) {
         List<Position> spots = candidateSpots(floor);
