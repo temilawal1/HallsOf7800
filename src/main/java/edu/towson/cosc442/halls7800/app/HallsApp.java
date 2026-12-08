@@ -259,3 +259,4 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
         }
     }
 }
+ 
