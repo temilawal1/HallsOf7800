@@ -43,4 +43,40 @@ class StairsCommandTest {
         assertTrue(descended.performed());
         assertEquals(1, game.depth());
     }
+
+    @Test
+    void descendingWhereNoDownStairsExistIsRejected() {
+        GameSession game = new GameSession(1L,
+                new FixedFloorSource().add("Room", "#####", "#@..#", "#####"), "Tester");
+
+        CommandResult result = game.submit(StairsCommand.descend());
+
+        assertFalse(result.performed());
+        assertTrue(result.message().contains("no staircase leading down"));
+    }
+
+    @Test
+    void ascendingWhereNoUpStairsExistIsRejected() {
+        GameSession game = new GameSession(1L,
+                new FixedFloorSource().add("Room", "#####", "#@..#", "#####"), "Tester");
+
+        CommandResult result = game.submit(StairsCommand.ascend());
+
+        assertFalse(result.performed());
+        assertTrue(result.message().contains("no staircase leading up"));
+    }
+
+    @Test
+    void leavingAtriumWithoutDiplomaIsRejected() {
+        FixedFloorSource source = new FixedFloorSource()
+                .add("Hub", "#####", "#@<.#", "#####");
+        GameSession game = new GameSession(1L, source, "Tester");
+        game.submit(new MoveCommand(Direction.EAST));
+
+        CommandResult result = game.submit(StairsCommand.ascend());
+
+        assertFalse(result.performed());
+        assertTrue(result.message().contains("without the Diploma"));
+        assertEquals(1, game.turn());
+    }
 }

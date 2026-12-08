@@ -1,6 +1,7 @@
 package edu.towson.cosc442.halls7800.engine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import edu.towson.cosc442.halls7800.gen.FixedFloorSource;
@@ -44,5 +45,24 @@ class GameSessionTest {
 
         assertEquals(Terrain.DOOR_OPEN, game.floor().terrainAt(new Position(3, 1)));
         assertEquals(new Position(2, 1), game.player().position());
+    }
+
+    @Test
+    void walkingIntoWallIsRejectedWithoutAdvancingTurn() {
+        CommandResult result = game.submit(new MoveCommand(Direction.WEST));
+
+        assertFalse(result.performed());
+        assertEquals(new Position(1, 1), game.player().position());
+        assertEquals(0, game.turn());
+    }
+
+    @Test
+    void movingAfterRunEndsIsRejected() {
+        game.endGame(edu.towson.cosc442.halls7800.engine.GamePhase.DEAD, "Test end");
+
+        CommandResult result = game.submit(new MoveCommand(Direction.EAST));
+
+        assertFalse(result.performed());
+        assertTrue(result.message().contains("run is over"));
     }
 }

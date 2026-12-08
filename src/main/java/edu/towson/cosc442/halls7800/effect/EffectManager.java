@@ -53,10 +53,14 @@ public class EffectManager {
                 active.remove(EffectType.BURNING);
                 break;
             case HASTED:
-                active.remove(EffectType.SLOWED);
+                if (active.remove(EffectType.SLOWED) != null) {
+                    return Outcome.CANCELED;
+                }
                 break;
             case SLOWED:
-                active.remove(EffectType.HASTED);
+                if (active.remove(EffectType.HASTED) != null) {
+                    return Outcome.CANCELED;
+                }
                 break;
             default:
                 break;

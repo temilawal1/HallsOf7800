@@ -9,6 +9,7 @@ import edu.towson.cosc442.halls7800.item.Identification;
 import edu.towson.cosc442.halls7800.item.ItemGenerator;
 import edu.towson.cosc442.halls7800.item.Potion;
 import edu.towson.cosc442.halls7800.item.QuestItem;
+import edu.towson.cosc442.halls7800.item.Wand;
 import edu.towson.cosc442.halls7800.item.Weapon;
 import edu.towson.cosc442.halls7800.util.SplitMixRng;
 import edu.towson.cosc442.halls7800.world.Position;
@@ -102,5 +103,37 @@ class ShopTest {
         assertTrue(result.contains("Take it off first"));
         assertEquals(0, player.gold());
         assertTrue(player.inventory().contains(weapon));
+    }
+
+    @Test
+    void buyingAnInvalidStockIndexIsRejected() {
+        assertTrue(shop.buy(-1, player, identification).contains("Don't have"));
+        assertTrue(shop.buy(shop.stock().size(), player, identification).contains("Don't have"));
+        assertEquals(0, player.gold());
+        assertEquals(12, shop.stock().size());
+    }
+
+    @Test
+    void sellingAnItemNotInThePackIsRejected() {
+        Potion outsidePack = new Potion(Potion.Kind.HEALING, 1);
+
+        String result = shop.sell(outsidePack, player, identification);
+
+        assertTrue(result.contains("don't seem to have"));
+        assertEquals(0, player.gold());
+    }
+
+    @Test
+    void fullPackRejectsPurchaseBeforeSpendingGold() {
+        for (int i = 0; i < 18; i++) {
+            player.inventory().add(new Wand(Wand.Kind.THROTTLING, 4));
+        }
+        player.addGold(100);
+
+        String result = shop.buy(0, player, identification);
+
+        assertTrue(result.contains("pack's full"));
+        assertEquals(100, player.gold());
+        assertEquals(12, shop.stock().size());
     }
 }

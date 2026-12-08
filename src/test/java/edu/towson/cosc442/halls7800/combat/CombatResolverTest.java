@@ -56,4 +56,37 @@ class CombatResolverTest {
         assertEquals(2, result.absorbed());
         assertTrue(goblin.effects().has(EffectType.POISONED));
     }
+
+    @Test
+    void hitChanceIsCappedAtMinimumAndMaximum() {
+        assertEquals(5, CombatResolver.hitChance(-100, 100));
+        assertEquals(95, CombatResolver.hitChance(100, -100));
+        assertEquals(70, CombatResolver.hitChance(6, 6));
+    }
+
+    @Test
+    void missDealsNoDamageAndNoCriticalHit() {
+        ScriptedRng rng = new ScriptedRng(99);
+
+        AttackResult result = CombatResolver.resolve(player, goblin, player.meleeAttack(), rng);
+
+        assertFalse(result.hit());
+        assertFalse(result.critical());
+        assertEquals(0, result.damage());
+        assertEquals(MonsterType.OFF_BY_ONE_GOBLIN.maxHp(), goblin.hp());
+    }
+
+    @Test
+    void sleepingDefenderIsAlwaysHitAndCritical() {
+        Monster sleepingGoblin = new Monster(
+                MonsterType.OFF_BY_ONE_GOBLIN, new Position(2, 1), true);
+        AttackProfile attack = new AttackProfile(0, 4, 4, DamageType.PHYSICAL, 0, null, 0, 0, 0, "kick");
+        ScriptedRng rng = new ScriptedRng(0);
+
+        AttackResult result = CombatResolver.resolve(player, sleepingGoblin, attack, rng);
+
+        assertTrue(result.hit());
+        assertTrue(result.critical());
+        assertEquals(6, result.damage());
+    }
 }

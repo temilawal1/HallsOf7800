@@ -17,4 +17,21 @@ class TrapPlacerTest {
 
         assertTrue(TrapPlacer.tableFor(1).weightOf(Trap.Type.TRAPDOOR) > 0);
     }
+
+    @Test
+    void trapTypesUnlockAtTheirDocumentedDepths() {
+        assertEquals(0, TrapPlacer.tableFor(1).weightOf(Trap.Type.POISON_NEEDLE));
+        assertTrue(TrapPlacer.tableFor(2).weightOf(Trap.Type.POISON_NEEDLE) > 0);
+        assertEquals(0, TrapPlacer.tableFor(2).weightOf(Trap.Type.TELEPORTER));
+        assertTrue(TrapPlacer.tableFor(3).weightOf(Trap.Type.TELEPORTER) > 0);
+        assertEquals(0, TrapPlacer.tableFor(3).weightOf(Trap.Type.FLAME_VENT));
+        assertTrue(TrapPlacer.tableFor(4).weightOf(Trap.Type.FLAME_VENT) > 0);
+    }
+
+    @Test
+    void trapCountGrowsWithDepth() {
+        assertEquals(1, TrapPlacer.trapCount(0));
+        assertEquals(2, TrapPlacer.trapCount(3));
+        assertEquals(6, TrapPlacer.trapCount(10));
+    }
 }

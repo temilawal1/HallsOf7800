@@ -1,6 +1,8 @@
 package edu.towson.cosc442.halls7800.engine;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import edu.towson.cosc442.halls7800.gen.FixedFloorSource;
@@ -28,5 +30,21 @@ class UseItemCommandTest {
 
         assertTrue(result.performed());
         assertTrue(game.identification().isKnown(Potion.Kind.HASTE));
+    }
+
+    @Test
+    void usingAnInvalidInventorySlotIsRejected() {
+        CommandResult negative = game.submit(new UseItemCommand(-1));
+        CommandResult tooLarge = game.submit(new UseItemCommand(25));
+
+        assertFalse(negative.performed());
+        assertTrue(negative.message().contains("don't have"));
+        assertFalse(tooLarge.performed());
+        assertEquals(0, game.turn());
+    }
+
+    @Test
+    void nullCommandIsRejectedInsteadOfExecuted() {
+        assertThrows(NullPointerException.class, () -> game.submit(null));
     }
 }
