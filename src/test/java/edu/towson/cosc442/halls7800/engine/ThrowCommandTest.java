@@ -8,6 +8,7 @@ import edu.towson.cosc442.halls7800.effect.EffectType;
 import edu.towson.cosc442.halls7800.entity.Monster;
 import edu.towson.cosc442.halls7800.entity.MonsterType;
 import edu.towson.cosc442.halls7800.gen.FixedFloorSource;
+import edu.towson.cosc442.halls7800.item.Item;
 import edu.towson.cosc442.halls7800.item.Potion;
 import edu.towson.cosc442.halls7800.item.ThrownWeapon;
 import edu.towson.cosc442.halls7800.persist.RunRecord;
@@ -357,6 +358,6 @@ class ThrowCommandTest {
     private static void assertNoPotionOnFloor(GameSession game) {
         assertTrue(game.contents().piles().values().stream()
                 .flatMap(List::stream)
-                .noneMatch(Potion.class::isInstance));
+                .noneMatch(Item.class::isInstance));
     }
 }
