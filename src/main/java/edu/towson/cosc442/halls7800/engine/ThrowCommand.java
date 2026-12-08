@@ -77,28 +77,28 @@ public record ThrowCommand(int slot) implements Command {
                 effect = EffectType.POISONED;
                 duration = 6;
                 magnitude = 2;
-                message = "The potion splashes on " + target.object() + ", poisoning it.";
+                message = "The potion splashes on " + target.object() + ", poisoning it." + "\n" + target.name() + ": Ouch! I'm poisoned by finals!";
             }
             case CONFUSION -> {
                 effect = EffectType.CONFUSED;
                 duration = 8;
                 magnitude = 0;
-                message = "The potion splashes on " + target.object() + ", confusing it.";
+                message = "The potion splashes on " + target.object() + ", confusing it." + "\n" + target.name() + ": This material is so hard...I'm confused!";
             }
             case BLINDNESS -> {
                 effect = EffectType.BLINDED;
                 duration = 10;
                 magnitude = 0;
-                message = "The potion splashes on " + target.object() + ", blinding it.";
+                message = "The potion splashes on " + target.object() + ", blinding it." + "\n" + target.name() + ": I CAN'T SEE! Did I pass the exam?";
             }
             case LIQUID_FIRE -> {
                 effect = EffectType.BURNING;
                 duration = 4;
                 magnitude = 2;
-                message = "The potion splashes on " + target.object() + ", setting it on fire.";
+                message = "The potion splashes on " + target.object() + ", setting it on fire." + "\n" + target.name() + ": Ouch! Exams made me catch fire!";
             }
             default -> {
-                return "The potion splashes on " + target.object() + " and is wasted.";
+                return "The potion splashes on " + target.object() + " and is wasted." + "\n" + target.name() + ": That doesn't work on me! Go study.";
             }
         }
 

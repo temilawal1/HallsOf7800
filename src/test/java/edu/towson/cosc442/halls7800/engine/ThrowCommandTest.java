@@ -36,7 +36,7 @@ class ThrowCommandTest {
 
     @ParameterizedTest
     @EnumSource(Potion.Kind.class)
-    void everyPotionKindCanBeThrownAndIdentifiedOnlyWhenItAffectsTheTargetTest(Potion.Kind kind) {
+    void everyPotionKindCanBeThrownAndMessagesMatchItsEffectTest(Potion.Kind kind) {
         GameSession game = newGame(OPEN_FLOOR);
         Monster target = addMonster(game, MonsterType.GIANT_RAT, NEAR_TARGET_POSITION, true);
         Potion stack = addPotions(game, kind, 2);
@@ -52,9 +52,21 @@ class ThrowCommandTest {
         assertNoPotionOnFloor(game);
         if (kind.isBeneficial()) {
             assertEquals(knownBefore, game.identification().isKnown(kind));
-            assertTrue(result.message().toLowerCase().contains("wasted"));
+            assertEquals("That doesn't work on me! Go study.", result.message());
         } else {
             assertTrue(game.identification().isKnown(kind));
+            String impactMessage = switch (kind) {
+                case POISON -> "The potion splashes on the giant rat, confusing it."
+                        + "\ngiant rat:Ouch! I'm poisoned by finals!";
+                case CONFUSION -> "The potion splashes on the giant rat, confusing it."
+                        + "\ngiant rat:This material is so hard...I'm confused!";
+                case BLINDNESS -> "The potion splashes on the giant rat, blinding it."
+                        + "\ngiant rat:I CAN'T SEE! Did I pass the exam?";
+                case LIQUID_FIRE -> "The potion splashes on the giant rat, setting it on fire."
+                        + "\ngiant ratOuch! Exams made me catch fire!";
+                default -> throw new AssertionError("Unexpected beneficial potion: " + kind);
+            };
+            assertEquals("It was a potion of " + kind.displayName() + "! " + impactMessage, result.message());
         }
     }
 
