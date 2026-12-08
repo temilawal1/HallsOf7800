@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class DungeonGeneratorTest {
 
     @Test
-    void sameSeedProducesSameFloor() {
+    void sameSeedProducesSameFloorTest() {
         Floor first = new DungeonGenerator().generate(3, 12345L, true);
         Floor second = new DungeonGenerator().generate(3, 12345L, true);
 
@@ -18,7 +18,7 @@ class DungeonGeneratorTest {
     }
 
     @Test
-    void differentSeedsCanProduceDifferentFloors() {
+    void differentSeedsCanProduceDifferentFloorsTest() {
         Floor first = new DungeonGenerator().generate(3, 12345L, true);
         Floor second = new DungeonGenerator().generate(3, 67890L, true);
 

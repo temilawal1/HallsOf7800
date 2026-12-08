@@ -15,7 +15,7 @@ class HighScoreTableTest {
     }
 
     @Test
-    void entriesAreKeptHighestFirst() {
+    void entriesAreKeptHighestFirstTest() {
         HighScoreTable table = new HighScoreTable();
         table.add(entry("Low", 100));
         int rank = table.add(entry("High", 900));
@@ -25,7 +25,7 @@ class HighScoreTableTest {
     }
 
     @Test
-    void tieBreakersPreferDepthThenFewerTurns() {
+    void tieBreakersPreferDepthThenFewerTurnsTest() {
         HighScoreTable table = new HighScoreTable();
         HighScoreTable.Entry deeper = new HighScoreTable.Entry(
                 500, "Deep", 5, GamePhase.DEAD, Difficulty.UNDERGRADUATE, 100, 1L, "2026-11-09");
@@ -40,7 +40,7 @@ class HighScoreTableTest {
     }
 
     @Test
-    void tableKeepsOnlyTenBestEntries() {
+    void tableKeepsOnlyTenBestEntriesTest() {
         HighScoreTable table = new HighScoreTable();
         for (int i = 0; i < 12; i++) {
             table.add(entry("Runner" + i, i * 100));
@@ -52,7 +52,7 @@ class HighScoreTableTest {
     }
 
     @Test
-    void malformedHighScoreLinesAreSkipped() {
+    void malformedHighScoreLinesAreSkippedTest() {
         HighScoreTable table = HighScoreTable.parse(
                 "bad line\n"
                 + "900|Good|3|DEAD|UNDERGRADUATE|500|1|2026-11-09\n"

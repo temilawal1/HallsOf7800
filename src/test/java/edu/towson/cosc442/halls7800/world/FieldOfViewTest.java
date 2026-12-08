@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class FieldOfViewTest {
 
     @Test
-    void wallHidesTilesBehindIt() {
+    void wallHidesTilesBehindItTest() {
         Floor floor = FloorParser.parse("test", 1,
                 "#########",
                 "#@..#...#",
@@ -25,7 +25,7 @@ class FieldOfViewTest {
     }
 
     @Test
-    void negativeRadiusIsRejected() {
+    void negativeRadiusIsRejectedTest() {
         Floor floor = FloorParser.parse("test", 1, "#####", "#@..#", "#####");
 
         assertThrows(IllegalArgumentException.class,
@@ -33,7 +33,7 @@ class FieldOfViewTest {
     }
 
     @Test
-    void zeroRadiusOnlyShowsOrigin() {
+    void zeroRadiusOnlyShowsOriginTest() {
         Floor floor = FloorParser.parse("test", 1, "#####", "#@..#", "#####");
 
         Set<Position> visible = FieldOfView.compute(floor, new Position(1, 1), 0);
@@ -43,7 +43,7 @@ class FieldOfViewTest {
     }
 
     @Test
-    void outOfBoundsOriginProducesNoVisibility() {
+    void outOfBoundsOriginProducesNoVisibilityTest() {
         Floor floor = FloorParser.parse("test", 1, "#####", "#@..#", "#####");
 
         assertTrue(FieldOfView.compute(floor, new Position(-1, 1), 8).isEmpty());

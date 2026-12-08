@@ -18,7 +18,7 @@ class CombatResolverTest {
     private final Monster goblin = new Monster(MonsterType.OFF_BY_ONE_GOBLIN, new Position(2, 1), false);
 
     @Test
-    void hitDealsRolledDamageMinusArmor() {
+    void hitDealsRolledDamageMinusArmorTest() {
         // hit roll 10, no crit (50), damage roll index 3 -> 4, armor roll 1
         ScriptedRng rng = new ScriptedRng(10, 50, 3, 1);
 
@@ -30,7 +30,7 @@ class CombatResolverTest {
     }
 
     @Test
-    void fullyAbsorbedHitDoesNotInflictPoison() {
+    void fullyAbsorbedHitDoesNotInflictPoisonTest() {
         goblin.applyEffect(EffectType.SHIELDED, 5, 3);
         AttackProfile poisonBite = new AttackProfile(0, 3, 3, DamageType.ARCANE, 0,
                 EffectType.POISONED, 100, 4, 1, "bite");
@@ -44,7 +44,7 @@ class CombatResolverTest {
     }
 
     @Test
-    void partiallyAbsorbedHitCanStillInflictPoison() {
+    void partiallyAbsorbedHitCanStillInflictPoisonTest() {
         goblin.applyEffect(EffectType.SHIELDED, 5, 2);
         AttackProfile poisonBite = new AttackProfile(0, 3, 3, DamageType.ARCANE, 0,
                 EffectType.POISONED, 100, 4, 1, "bite");
@@ -58,14 +58,14 @@ class CombatResolverTest {
     }
 
     @Test
-    void hitChanceIsCappedAtMinimumAndMaximum() {
+    void hitChanceIsCappedAtMinimumAndMaximumTest() {
         assertEquals(5, CombatResolver.hitChance(-100, 100));
         assertEquals(95, CombatResolver.hitChance(100, -100));
         assertEquals(70, CombatResolver.hitChance(6, 6));
     }
 
     @Test
-    void missDealsNoDamageAndNoCriticalHit() {
+    void missDealsNoDamageAndNoCriticalHitTest() {
         ScriptedRng rng = new ScriptedRng(99);
 
         AttackResult result = CombatResolver.resolve(player, goblin, player.meleeAttack(), rng);
@@ -77,7 +77,7 @@ class CombatResolverTest {
     }
 
     @Test
-    void sleepingDefenderIsAlwaysHitAndCritical() {
+    void sleepingDefenderIsAlwaysHitAndCriticalTest() {
         Monster sleepingGoblin = new Monster(
                 MonsterType.OFF_BY_ONE_GOBLIN, new Position(2, 1), true);
         AttackProfile attack = new AttackProfile(0, 4, 4, DamageType.PHYSICAL, 0, null, 0, 0, 0, "kick");

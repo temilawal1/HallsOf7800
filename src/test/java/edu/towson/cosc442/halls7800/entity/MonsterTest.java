@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class MonsterTest {
 
     @Test
-    void sleepingMonsterWakesWhenAlerted() {
+    void sleepingMonsterWakesWhenAlertedTest() {
         Monster monster = new Monster(MonsterType.GIANT_RAT, new Position(2, 2), true);
 
         assertTrue(monster.isAsleep());
@@ -22,7 +22,7 @@ class MonsterTest {
     }
 
     @Test
-    void frightenKeepsLongestFearDurationAndCountdownStopsAtZero() {
+    void frightenKeepsLongestFearDurationAndCountdownStopsAtZeroTest() {
         Monster monster = new Monster(MonsterType.GIANT_RAT, new Position(2, 2), false);
 
         monster.frighten(3);
@@ -38,7 +38,7 @@ class MonsterTest {
     }
 
     @Test
-    void monsterTypeImmunitiesAndSplitGenerationAreTracked() {
+    void monsterTypeImmunitiesAndSplitGenerationAreTrackedTest() {
         Monster ooze = new Monster(MonsterType.MEMORY_LEAK_OOZE, new Position(1, 1), false);
         ooze.setGeneration(2);
         ooze.incrementGeneration();
@@ -48,7 +48,7 @@ class MonsterTest {
     }
 
     @Test
-    void nullMonsterTypeOrStateIsRejected() {
+    void nullMonsterTypeOrStateIsRejectedTest() {
         assertThrows(NullPointerException.class,
                 () -> new Monster(null, new Position(1, 1), false));
         Monster monster = new Monster(MonsterType.GIANT_RAT, new Position(1, 1), false);

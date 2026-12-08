@@ -20,7 +20,7 @@ class UseItemCommandTest {
     }
 
     @Test
-    void drinkingAnUnknownPotionIdentifiesIt() {
+    void drinkingAnUnknownPotionIdentifiesItTest() {
         Potion potion = new Potion(Potion.Kind.HASTE, 1);
         game.player().inventory().add(potion);
         int slot = game.player().inventory().indexOf(potion);
@@ -33,7 +33,7 @@ class UseItemCommandTest {
     }
 
     @Test
-    void usingAnInvalidInventorySlotIsRejected() {
+    void usingAnInvalidInventorySlotIsRejectedTest() {
         CommandResult negative = game.submit(new UseItemCommand(-1));
         CommandResult tooLarge = game.submit(new UseItemCommand(25));
 
@@ -44,7 +44,7 @@ class UseItemCommandTest {
     }
 
     @Test
-    void nullCommandIsRejectedInsteadOfExecuted() {
+    void nullCommandIsRejectedInsteadOfExecutedTest() {
         assertThrows(NullPointerException.class, () -> game.submit(null));
     }
 }

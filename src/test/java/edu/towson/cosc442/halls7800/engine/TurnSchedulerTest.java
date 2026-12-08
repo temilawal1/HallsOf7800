@@ -27,7 +27,7 @@ class TurnSchedulerTest {
     }
 
     @Test
-    void fasterActorActsMoreOften() {
+    void fasterActorActsMoreOftenTest() {
         GameSession game = new GameSession(1L, new FixedFloorSource().add("Room", "#####", "#@..#", "#####"), "Tester");
         CountingActor fast = new CountingActor(50);
         CountingActor normal = new CountingActor(100);
@@ -43,7 +43,7 @@ class TurnSchedulerTest {
     }
 
     @Test
-    void negativeDelayAndNonPositiveActionCostAreRejected() {
+    void negativeDelayAndNonPositiveActionCostAreRejectedTest() {
         TurnScheduler scheduler = new TurnScheduler();
         CountingActor actor = new CountingActor(100);
 
@@ -54,7 +54,7 @@ class TurnSchedulerTest {
     }
 
     @Test
-    void addingTheSameActorTwiceIsRejected() {
+    void addingTheSameActorTwiceIsRejectedTest() {
         TurnScheduler scheduler = new TurnScheduler();
         CountingActor actor = new CountingActor(100);
         scheduler.add(actor, 0);
@@ -63,7 +63,7 @@ class TurnSchedulerTest {
     }
 
     @Test
-    void negativeDelayAndReschedulingUnscheduledActorAreRejected() {
+    void negativeDelayAndReschedulingUnscheduledActorAreRejectedTest() {
         TurnScheduler scheduler = new TurnScheduler();
         CountingActor actor = new CountingActor(100);
 
@@ -78,7 +78,7 @@ class TurnSchedulerTest {
     }
 
     @Test
-    void clearExceptRetainsOnlyTheRequestedActor() {
+    void clearExceptRetainsOnlyTheRequestedActorTest() {
         TurnScheduler scheduler = new TurnScheduler();
         CountingActor keep = new CountingActor(100);
         CountingActor remove = new CountingActor(100);

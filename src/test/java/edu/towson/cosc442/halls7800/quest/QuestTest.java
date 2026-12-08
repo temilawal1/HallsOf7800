@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class QuestTest {
 
     @Test
-    void questMovesThroughLifecycleWhenProgressIsReached() {
+    void questMovesThroughLifecycleWhenProgressIsReachedTest() {
         Quest quest = new Quest(Quest.Id.DIPLOMA);
 
         quest.setProgress(1);
@@ -29,7 +29,7 @@ class QuestTest {
     }
 
     @Test
-    void droppingProgressMovesReadyQuestBackToActive() {
+    void droppingProgressMovesReadyQuestBackToActiveTest() {
         Quest quest = new Quest(Quest.Id.LOST_REQUIREMENTS);
         quest.start();
 
@@ -42,7 +42,7 @@ class QuestTest {
     }
 
     @Test
-    void progressIsClampedToQuestGoal() {
+    void progressIsClampedToQuestGoalTest() {
         Quest quest = new Quest(Quest.Id.MUTATION_TRIAL);
         quest.start();
 
@@ -56,7 +56,7 @@ class QuestTest {
     }
 
     @Test
-    void questCannotBeCompletedBeforeItIsReady() {
+    void questCannotBeCompletedBeforeItIsReadyTest() {
         Quest quest = new Quest(Quest.Id.SECURE_VAULTS);
         quest.start();
 

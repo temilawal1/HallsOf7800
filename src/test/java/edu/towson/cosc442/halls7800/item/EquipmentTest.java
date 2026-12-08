@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class EquipmentTest {
 
     @Test
-    void weaponUpgradesIncreaseDamageAccuracyAndValue() {
+    void weaponUpgradesIncreaseDamageAccuracyAndValueTest() {
         Weapon dagger = new Weapon(Weapon.Kind.DAGGER, 2, true);
 
         assertEquals(4, dagger.accuracyBonus());
@@ -21,7 +21,7 @@ class EquipmentTest {
     }
 
     @Test
-    void armorUpgradeCannotReduceArmorBelowZero() {
+    void armorUpgradeCannotReduceArmorBelowZeroTest() {
         Armor leather = new Armor(Armor.Kind.LEATHER, -10, true);
 
         assertTrue(leather.isCursed());
@@ -30,7 +30,7 @@ class EquipmentTest {
     }
 
     @Test
-    void revealingAndLiftingCurseUpdatesEquipmentState() {
+    void revealingAndLiftingCurseUpdatesEquipmentStateTest() {
         Weapon axe = new Weapon(Weapon.Kind.WAR_AXE, -1, false);
 
         assertEquals("war axe", axe.name(null));
@@ -45,7 +45,7 @@ class EquipmentTest {
     }
 
     @Test
-    void weaponWithNullKindIsRejected() {
+    void weaponWithNullKindIsRejectedTest() {
         assertThrows(NullPointerException.class, () -> new Weapon(null, 0, true));
     }
 }

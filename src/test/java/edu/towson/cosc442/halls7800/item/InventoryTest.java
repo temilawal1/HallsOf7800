@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class InventoryTest {
 
     @Test
-    void matchingPotionsShareOneSlot() {
+    void matchingPotionsShareOneSlotTest() {
         Inventory pack = new Inventory(5);
 
         pack.add(new Potion(Potion.Kind.HEALING, 1));
@@ -20,13 +20,13 @@ class InventoryTest {
     }
 
     @Test
-    void invalidCapacityIsRejected() {
+    void invalidCapacityIsRejectedTest() {
         assertThrows(IllegalArgumentException.class, () -> new Inventory(0));
         assertThrows(IllegalArgumentException.class, () -> new Inventory(27));
     }
 
     @Test
-    void fullPackRejectsAnItemInANewSlot() {
+    void fullPackRejectsAnItemInANewSlotTest() {
         Inventory pack = new Inventory(1);
         assertEquals(true, pack.add(new Potion(Potion.Kind.HEALING, 1)));
 
@@ -35,7 +35,7 @@ class InventoryTest {
     }
 
     @Test
-    void invalidRemovalCountIsRejected() {
+    void invalidRemovalCountIsRejectedTest() {
         Inventory pack = new Inventory();
         Potion potion = new Potion(Potion.Kind.HEALING, 2);
         pack.add(potion);
@@ -45,7 +45,7 @@ class InventoryTest {
     }
 
     @Test
-    void removingAnItemOutsideThePackIsRejected() {
+    void removingAnItemOutsideThePackIsRejectedTest() {
         Inventory pack = new Inventory();
 
         assertThrows(IllegalArgumentException.class,
@@ -53,7 +53,7 @@ class InventoryTest {
     }
 
     @Test
-    void goldAndNullItemsCannotEnterThePack() {
+    void goldAndNullItemsCannotEnterThePackTest() {
         Inventory pack = new Inventory();
 
         assertThrows(IllegalArgumentException.class, () -> pack.add(new Gold(10)));

@@ -30,7 +30,7 @@ class GameSessionTest {
     }
 
     @Test
-    void movingIntoOpenFloorTakesATurn() {
+    void movingIntoOpenFloorTakesATurnTest() {
         CommandResult result = game.submit(new MoveCommand(Direction.EAST));
 
         assertTrue(result.performed());
@@ -39,7 +39,7 @@ class GameSessionTest {
     }
 
     @Test
-    void walkingIntoAClosedDoorOpensIt() {
+    void walkingIntoAClosedDoorOpensItTest() {
         game.submit(new MoveCommand(Direction.EAST));
         game.submit(new MoveCommand(Direction.EAST));
 
@@ -48,7 +48,7 @@ class GameSessionTest {
     }
 
     @Test
-    void walkingIntoWallIsRejectedWithoutAdvancingTurn() {
+    void walkingIntoWallIsRejectedWithoutAdvancingTurnTest() {
         CommandResult result = game.submit(new MoveCommand(Direction.WEST));
 
         assertFalse(result.performed());
@@ -57,7 +57,7 @@ class GameSessionTest {
     }
 
     @Test
-    void movingAfterRunEndsIsRejected() {
+    void movingAfterRunEndsIsRejectedTest() {
         game.endGame(edu.towson.cosc442.halls7800.engine.GamePhase.DEAD, "Test end");
 
         CommandResult result = game.submit(new MoveCommand(Direction.EAST));

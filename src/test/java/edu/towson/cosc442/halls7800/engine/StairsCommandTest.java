@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 class StairsCommandTest {
 
     @Test
-    void descentIsBlockedUntilGuardianIsDefeated() {
+    void descentIsBlockedUntilGuardianIsDefeatedTest() {
         FixedFloorSource source = new FixedFloorSource()
                 .add("Guardian floor",
                         "########",
@@ -45,7 +45,7 @@ class StairsCommandTest {
     }
 
     @Test
-    void descendingWhereNoDownStairsExistIsRejected() {
+    void descendingWhereNoDownStairsExistIsRejectedTest() {
         GameSession game = new GameSession(1L,
                 new FixedFloorSource().add("Room", "#####", "#@..#", "#####"), "Tester");
 
@@ -56,7 +56,7 @@ class StairsCommandTest {
     }
 
     @Test
-    void ascendingWhereNoUpStairsExistIsRejected() {
+    void ascendingWhereNoUpStairsExistIsRejectedTest() {
         GameSession game = new GameSession(1L,
                 new FixedFloorSource().add("Room", "#####", "#@..#", "#####"), "Tester");
 
@@ -67,7 +67,7 @@ class StairsCommandTest {
     }
 
     @Test
-    void leavingAtriumWithoutDiplomaIsRejected() {
+    void leavingAtriumWithoutDiplomaIsRejectedTest() {
         FixedFloorSource source = new FixedFloorSource()
                 .add("Hub", "#####", "#@<.#", "#####");
         GameSession game = new GameSession(1L, source, "Tester");

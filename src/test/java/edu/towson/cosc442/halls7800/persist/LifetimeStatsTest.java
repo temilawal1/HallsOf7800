@@ -26,7 +26,7 @@ class LifetimeStatsTest {
     }
 
     @Test
-    void recordsAWinAndTracksBestAndAverageValues() {
+    void recordsAWinAndTracksBestAndAverageValuesTest() {
         LifetimeStats stats = new LifetimeStats();
         GameSession win = newGame(GamePhase.VICTORY);
 
@@ -40,7 +40,7 @@ class LifetimeStatsTest {
     }
 
     @Test
-    void recordsADeathCauseAndMostCommonCause() {
+    void recordsADeathCauseAndMostCommonCauseTest() {
         LifetimeStats stats = new LifetimeStats();
         GameSession dead = newGame(GamePhase.DEAD);
         dead.stats().setCauseOfDeath("poison");
@@ -52,7 +52,7 @@ class LifetimeStatsTest {
     }
 
     @Test
-    void emptyStatsAndMalformedTextUseSafeDefaults() {
+    void emptyStatsAndMalformedTextUseSafeDefaultsTest() {
         LifetimeStats empty = new LifetimeStats();
         assertEquals(0, empty.winPercent());
         assertEquals(0, empty.averageTurns());
@@ -69,7 +69,7 @@ class LifetimeStatsTest {
     }
 
     @Test
-    void textRoundTripPreservesRecordedTotalsAndIgnoreUnknownLines() {
+    void textRoundTripPreservesRecordedTotalsAndIgnoreUnknownLinesTest() {
         LifetimeStats stats = new LifetimeStats();
         stats.record(newGame(GamePhase.VICTORY), 900);
         stats.record(newGame(GamePhase.DEAD), 400);

@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class QuestLogTest {
 
     @Test
-    void countsEveryItemInAStackedQuestItem() {
+    void countsEveryItemInAStackedQuestItemTest() {
         Inventory pack = new Inventory();
         pack.add(new QuestItem(QuestItem.Kind.REQUIREMENTS_PAGE, 3));
 
@@ -20,7 +20,7 @@ class QuestLogTest {
     }
 
     @Test
-    void nonMutantKillsDoNotAdvanceMutationTrialAndStartedFlagsTrack() {
+    void nonMutantKillsDoNotAdvanceMutationTrialAndStartedFlagsTrackTest() {
         QuestLog quests = new QuestLog();
         quests.get(Quest.Id.MUTATION_TRIAL).start();
 
@@ -34,7 +34,7 @@ class QuestLogTest {
     }
 
     @Test
-    void vaultAndTigerBlessingStateIsRecordedOnceAndRetained() {
+    void vaultAndTigerBlessingStateIsRecordedOnceAndRetainedTest() {
         QuestLog quests = new QuestLog();
 
         quests.onVaultUnlocked();
@@ -47,7 +47,7 @@ class QuestLogTest {
     }
 
     @Test
-    void questLogStartedListExcludesNotStartedQuests() {
+    void questLogStartedListExcludesNotStartedQuestsTest() {
         QuestLog quests = new QuestLog();
 
         quests.get(Quest.Id.CARTOGRAPHY).start();

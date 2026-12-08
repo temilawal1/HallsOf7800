@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class RunStatsTest {
 
     @Test
-    void countersIgnoreNegativeAmountsAndTrackPositiveTotals() {
+    void countersIgnoreNegativeAmountsAndTrackPositiveTotalsTest() {
         RunStats stats = new RunStats();
 
         stats.addDamageDealt(-5);
@@ -25,7 +25,7 @@ class RunStatsTest {
     }
 
     @Test
-    void repeatedKillsAreGroupedAndTotalled() {
+    void repeatedKillsAreGroupedAndTotalledTest() {
         RunStats stats = new RunStats();
 
         stats.recordKill(MonsterType.GIANT_RAT);
@@ -38,7 +38,7 @@ class RunStatsTest {
     }
 
     @Test
-    void potionScrollTrapBossAndDeathCountersWorkIndependently() {
+    void potionScrollTrapBossAndDeathCountersWorkIndependentlyTest() {
         RunStats stats = new RunStats();
 
         stats.recordPotion();

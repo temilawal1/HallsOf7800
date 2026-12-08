@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test;
 class ReplayRunnerTest {
 
     @Test
-    void savedRecordReplaysToTheSameState() {
+    void savedRecordReplaysToTheSameStateTest() {
         GameSession original = GameFactory.newGame(2024L, "Ada", Difficulty.GRADUATE);
         for (int i = 0; i < 5; i++) {
             original.submit(new MoveCommand(Direction.EAST));
@@ -35,7 +35,7 @@ class ReplayRunnerTest {
     }
 
     @Test
-    void savedRecordIncludesActionsSpentStunned() {
+    void savedRecordIncludesActionsSpentStunnedTest() {
         GameSession original = GameFactory.newGame(2024L, "Ada", Difficulty.GRADUATE);
         original.player().applyEffect(EffectType.STUNNED, 2, 0);
 
@@ -47,7 +47,7 @@ class ReplayRunnerTest {
     }
 
     @Test
-    void malformedRunRecordIsRejected() {
+    void malformedRunRecordIsRejectedTest() {
         assertThrows(IllegalArgumentException.class,
                 () -> RunRecord.parse("not a run"));
         assertThrows(IllegalArgumentException.class,
@@ -55,7 +55,7 @@ class ReplayRunnerTest {
     }
 
     @Test
-    void runRecordRoundTripPreservesInvalidLookingActionTextAsData() {
+    void runRecordRoundTripPreservesInvalidLookingActionTextAsDataTest() {
         RunRecord record = new RunRecord(7L, Difficulty.UNDERGRADUATE, "Ada", List.of("M:NORTH"));
 
         RunRecord parsed = RunRecord.parse(record.toText());

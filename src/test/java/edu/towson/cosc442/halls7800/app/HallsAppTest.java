@@ -18,7 +18,7 @@ class HallsAppTest {
     Path tempDir;
 
     @Test
-    void closeSaveReportsSuccessWhenRunIsWritten() {
+    void closeSaveReportsSuccessWhenRunIsWrittenTest() {
         SaveStore store = new SaveStore(tempDir.resolve("saves"));
 
         assertTrue(HallsApp.trySaveInProgress(GameFactory.newGame(42L, "Tester"), store));
@@ -26,7 +26,7 @@ class HallsAppTest {
     }
 
     @Test
-    void closeSaveReportsFailureWhenStorageCannotBeCreated() throws IOException {
+    void closeSaveReportsFailureWhenStorageCannotBeCreatedTest() throws IOException {
         Path notDirectory = tempDir.resolve("not-a-directory");
         Files.writeString(notDirectory, "file");
         SaveStore store = new SaveStore(notDirectory);
@@ -35,13 +35,13 @@ class HallsAppTest {
     }
 
     @Test
-    void parseSeedUsesNumericAndNamedValues() {
+    void parseSeedUsesNumericAndNamedValuesTest() {
         assertEquals(12345L, HallsApp.parseSeed("12345"));
         assertEquals("different".hashCode(), HallsApp.parseSeed("Different"));
     }
 
     @Test
-    void parseSeedTreatsBlankNullAndRandomAsGeneratedSeeds() {
+    void parseSeedTreatsBlankNullAndRandomAsGeneratedSeedsTest() {
         assertTrue(HallsApp.parseSeed(null) >= 1);
         assertTrue(HallsApp.parseSeed(" ") >= 1);
         assertTrue(HallsApp.parseSeed("random") >= 1);

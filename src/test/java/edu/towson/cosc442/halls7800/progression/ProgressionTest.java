@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 class ProgressionTest {
 
     @Test
-    void experienceThresholdAndLevelBoundariesAreExact() {
+    void experienceThresholdAndLevelBoundariesAreExactTest() {
         assertEquals(1, Experience.levelFor(0));
         assertEquals(1, Experience.levelFor(7));
         assertEquals(2, Experience.levelFor(8));
@@ -26,7 +26,7 @@ class ProgressionTest {
     }
 
     @Test
-    void perkAndEvasionMilestonesFollowTheirIntervals() {
+    void perkAndEvasionMilestonesFollowTheirIntervalsTest() {
         assertTrue(Experience.grantsPerk(3));
         assertTrue(Experience.grantsPerk(15));
         assertFalse(Experience.grantsPerk(4));
@@ -35,7 +35,7 @@ class ProgressionTest {
     }
 
     @Test
-    void gainingALevelRaisesHpAndCanOfferPerks() {
+    void gainingALevelRaisesHpAndCanOfferPerksTest() {
         Player player = new Player("Tester", new Position(1, 1));
         SplitMixRng rng = new SplitMixRng(42L);
 
@@ -47,7 +47,7 @@ class ProgressionTest {
     }
 
     @Test
-    void toughnessPerkRaisesMaximumHpAndHealsTheGainedAmount() {
+    void toughnessPerkRaisesMaximumHpAndHealsTheGainedAmountTest() {
         Player player = new Player("Tester", new Position(1, 1));
         player.gainExperience(20, new ScriptedRng(0, 0, 0, 0, 0, 0, 0));
 

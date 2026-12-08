@@ -40,7 +40,7 @@ class ShopTest {
 
     
     @Test
-    void successfulPurchasePaysGoldAddsItemAndIdentifiesPotionKind() {
+    void successfulPurchasePaysGoldAddsItemAndIdentifiesPotionKindTest() {
         player.addGold(45);
 
         String result = shop.buy(0, player, identification);
@@ -53,7 +53,7 @@ class ShopTest {
     }
 
     @Test
-    void insufficientGoldLeavesGoldAndStockUnchanged() {
+    void insufficientGoldLeavesGoldAndStockUnchangedTest() {
         player.addGold(44);
         int startingStock = shop.stock().size();
 
@@ -66,7 +66,7 @@ class ShopTest {
     }
 
     @Test
-    void sellingQuestItemIsRejectedAndKeepsItemInPack() {
+    void sellingQuestItemIsRejectedAndKeepsItemInPackTest() {
         QuestItem page = new QuestItem(QuestItem.Kind.REQUIREMENTS_PAGE, 2);
         player.inventory().add(page);
 
@@ -79,7 +79,7 @@ class ShopTest {
     }
 
     @Test
-    void sellingAStackPaysForWholeStackAndMovesItToShop() {
+    void sellingAStackPaysForWholeStackAndMovesItToShopTest() {
         Potion potion = new Potion(Potion.Kind.HEALING, 3);
         player.inventory().add(potion);
 
@@ -93,7 +93,7 @@ class ShopTest {
     }
 
     @Test
-    void equippedItemCannotBeSold() {
+    void equippedItemCannotBeSoldTest() {
         Weapon weapon = new Weapon(Weapon.Kind.DAGGER, 0, true);
         player.inventory().add(weapon);
         player.setWeapon(weapon);
@@ -106,7 +106,7 @@ class ShopTest {
     }
 
     @Test
-    void buyingAnInvalidStockIndexIsRejected() {
+    void buyingAnInvalidStockIndexIsRejectedTest() {
         assertTrue(shop.buy(-1, player, identification).contains("Don't have"));
         assertTrue(shop.buy(shop.stock().size(), player, identification).contains("Don't have"));
         assertEquals(0, player.gold());
@@ -114,7 +114,7 @@ class ShopTest {
     }
 
     @Test
-    void sellingAnItemNotInThePackIsRejected() {
+    void sellingAnItemNotInThePackIsRejectedTest() {
         Potion outsidePack = new Potion(Potion.Kind.HEALING, 1);
 
         String result = shop.sell(outsidePack, player, identification);
@@ -124,7 +124,7 @@ class ShopTest {
     }
 
     @Test
-    void fullPackRejectsPurchaseBeforeSpendingGold() {
+    void fullPackRejectsPurchaseBeforeSpendingGoldTest() {
         for (int i = 0; i < 18; i++) {
             player.inventory().add(new Wand(Wand.Kind.THROTTLING, 4));
         }

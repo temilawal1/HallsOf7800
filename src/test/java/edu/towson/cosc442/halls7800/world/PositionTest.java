@@ -7,12 +7,12 @@ import org.junit.jupiter.api.Test;
 class PositionTest {
 
     @Test
-    void stepEastIncreasesColumn() {
+    void stepEastIncreasesColumnTest() {
         assertEquals(new Position(4, 2), new Position(3, 2).step(Direction.EAST));
     }
 
     @Test
-    void stepNorthDecreasesRow() {
+    void stepNorthDecreasesRowTest() {
         assertEquals(new Position(3, 1), new Position(3, 2).step(Direction.NORTH));
     }
 }

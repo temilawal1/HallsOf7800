@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class PathfinderTest {
 
     @Test
-    void findsShortestPathAroundAWall() {
+    void findsShortestPathAroundAWallTest() {
         Floor floor = FloorParser.parse("test", 1,
                 "#######",
                 "#@.#..#",
@@ -25,7 +25,7 @@ class PathfinderTest {
     }
 
     @Test
-    void samePositionAndOutOfBoundsGoalReturnNoPath() {
+    void samePositionAndOutOfBoundsGoalReturnNoPathTest() {
         Floor floor = FloorParser.parse("test", 1, "#####", "#@..#", "#####");
         Position start = new Position(1, 1);
 
@@ -34,7 +34,7 @@ class PathfinderTest {
     }
 
     @Test
-    void completelySeparatedTargetsAreUnreachable() {
+    void completelySeparatedTargetsAreUnreachableTest() {
         Floor floor = FloorParser.parse("test", 1,
                 "#######",
                 "#@#...#",
@@ -46,7 +46,7 @@ class PathfinderTest {
     }
 
     @Test
-    void blockedGoalIsNotTreatedAsBlockedForPathing() {
+    void blockedGoalIsNotTreatedAsBlockedForPathingTest() {
         Floor floor = FloorParser.parse("test", 1, "#####", "#@..#", "#####");
         Position goal = new Position(3, 1);
 

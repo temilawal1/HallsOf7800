@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class EffectManagerTest {
 
     @Test
-    void repeatedPoisonIntensifies() {
+    void repeatedPoisonIntensifiesTest() {
         EffectManager effects = new EffectManager();
         effects.apply(EffectType.POISONED, 4, 1);
         effects.apply(EffectType.POISONED, 2, 1);
@@ -20,7 +20,7 @@ class EffectManagerTest {
     }
 
     @Test
-    void zeroOrNegativeDurationIsInvalid() {
+    void zeroOrNegativeDurationIsInvalidTest() {
         EffectManager effects = new EffectManager();
 
         assertThrows(IllegalArgumentException.class,
@@ -30,7 +30,7 @@ class EffectManagerTest {
     }
 
     @Test
-    void hasteAndSlowCancelInsteadOfStacking() {
+    void hasteAndSlowCancelInsteadOfStackingTest() {
         EffectManager effects = new EffectManager();
 
         assertEquals(EffectManager.Outcome.APPLIED, effects.apply(EffectType.HASTED, 4, 0));
@@ -40,7 +40,7 @@ class EffectManagerTest {
     }
 
     @Test
-    void burningCannotBeAppliedWhileWet() {
+    void burningCannotBeAppliedWhileWetTest() {
         EffectManager effects = new EffectManager();
         effects.apply(EffectType.WET, 5, 0);
 
@@ -49,7 +49,7 @@ class EffectManagerTest {
     }
 
     @Test
-    void repeatingStunnedEffectIsResisted() {
+    void repeatingStunnedEffectIsResistedTest() {
         EffectManager effects = new EffectManager();
 
         assertEquals(EffectManager.Outcome.APPLIED, effects.apply(EffectType.STUNNED, 3, 0));
@@ -58,7 +58,7 @@ class EffectManagerTest {
     }
 
     @Test
-    void shieldAbsorbsPartOrAllOfIncomingDamageAndThenBreaks() {
+    void shieldAbsorbsPartOrAllOfIncomingDamageAndThenBreaksTest() {
         EffectManager effects = new EffectManager();
         effects.apply(EffectType.SHIELDED, 5, 3);
 
@@ -68,7 +68,7 @@ class EffectManagerTest {
     }
 
     @Test
-    void curingHarmfulEffectsLeavesBenefitsIntact() {
+    void curingHarmfulEffectsLeavesBenefitsIntactTest() {
         EffectManager effects = new EffectManager();
         effects.apply(EffectType.POISONED, 4, 1);
         effects.apply(EffectType.STUNNED, 4, 0);

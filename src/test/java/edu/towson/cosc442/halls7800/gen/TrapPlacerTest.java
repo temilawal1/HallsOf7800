@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class TrapPlacerTest {
 
     @Test
-    void trapdoorsAreExcludedFromGuardianFloorsAndTheFloorsBeforeThem() {
+    void trapdoorsAreExcludedFromGuardianFloorsAndTheFloorsBeforeThemTest() {
         for (int depth : new int[] {2, 3, 5, 6, 8, 9}) {
             assertEquals(0, TrapPlacer.tableFor(depth).weightOf(Trap.Type.TRAPDOOR),
                     "depth " + depth);
@@ -19,7 +19,7 @@ class TrapPlacerTest {
     }
 
     @Test
-    void trapTypesUnlockAtTheirDocumentedDepths() {
+    void trapTypesUnlockAtTheirDocumentedDepthsTest() {
         assertEquals(0, TrapPlacer.tableFor(1).weightOf(Trap.Type.POISON_NEEDLE));
         assertTrue(TrapPlacer.tableFor(2).weightOf(Trap.Type.POISON_NEEDLE) > 0);
         assertEquals(0, TrapPlacer.tableFor(2).weightOf(Trap.Type.TELEPORTER));
@@ -29,7 +29,7 @@ class TrapPlacerTest {
     }
 
     @Test
-    void trapCountGrowsWithDepth() {
+    void trapCountGrowsWithDepthTest() {
         assertEquals(1, TrapPlacer.trapCount(0));
         assertEquals(2, TrapPlacer.trapCount(3));
         assertEquals(6, TrapPlacer.trapCount(10));
