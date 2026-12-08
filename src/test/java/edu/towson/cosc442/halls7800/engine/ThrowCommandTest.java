@@ -52,18 +52,19 @@ class ThrowCommandTest {
         assertNoPotionOnFloor(game);
         if (kind.isBeneficial()) {
             assertEquals(knownBefore, game.identification().isKnown(kind));
-            assertEquals("That doesn't work on me! Go study.", result.message());
+            assertEquals("The potion splashes on " + target.object() + " and is wasted.\n"
+                    + target.name() + ": That doesn't work on me! Go study.", result.message());
         } else {
             assertTrue(game.identification().isKnown(kind));
             String impactMessage = switch (kind) {
-                case POISON -> "The potion splashes on the giant rat, confusing it."
-                        + "\ngiant rat:Ouch! I'm poisoned by finals!";
-                case CONFUSION -> "The potion splashes on the giant rat, confusing it."
-                        + "\ngiant rat:This material is so hard...I'm confused!";
-                case BLINDNESS -> "The potion splashes on the giant rat, blinding it."
-                        + "\ngiant rat:I CAN'T SEE! Did I pass the exam?";
-                case LIQUID_FIRE -> "The potion splashes on the giant rat, setting it on fire."
-                        + "\ngiant ratOuch! Exams made me catch fire!";
+                case POISON -> "The potion splashes on " + target.object() + ", poisoning it."
+                        + "\n" + target.name() + ": Ouch! I'm poisoned by finals!";
+                case CONFUSION -> "The potion splashes on " + target.object() + ", confusing it."
+                        + "\n" + target.name() + ": This material is so hard...I'm confused!";
+                case BLINDNESS -> "The potion splashes on " + target.object() + ", blinding it."
+                        + "\n" + target.name() + ": I CAN'T SEE! Did I pass the exam?";
+                case LIQUID_FIRE -> "The potion splashes on " + target.object() + ", setting it on fire."
+                        + "\n" + target.name() + ": Ouch! Exams made me catch fire!";
                 default -> throw new AssertionError("Unexpected beneficial potion: " + kind);
             };
             assertEquals("It was a potion of " + kind.displayName() + "! " + impactMessage, result.message());
